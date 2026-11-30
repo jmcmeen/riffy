@@ -6,7 +6,7 @@ UV ?= uv
 
 .DEFAULT_GOAL := help
 
-.PHONY: help install install-docs test coverage lint format format-check \
+.PHONY: help install install-docs test coverage lint fmt fmt-check format format-check \
         typecheck check build docs docs-serve examples examples-python \
         examples-bash precommit clean
 
@@ -30,16 +30,21 @@ coverage:  ## Run the test suite with a coverage report
 lint:  ## Lint with Ruff
 	$(UV) run --extra dev ruff check .
 
-format:  ## Format the code with Ruff
+fmt:  ## Format the code and apply lint fixes with Ruff
+	$(UV) run --extra dev ruff check --fix .
 	$(UV) run --extra dev ruff format .
 
-format-check:  ## Check formatting with Ruff (no changes)
+fmt-check:  ## Check formatting with Ruff (no changes)
 	$(UV) run --extra dev ruff format --check .
+
+format: fmt  ## Alias for fmt
+
+format-check: fmt-check  ## Alias for fmt-check
 
 typecheck:  ## Type-check with mypy
 	$(UV) run --extra dev mypy
 
-check: lint format-check typecheck test  ## Run all CI checks locally
+check: lint fmt-check typecheck test  ## Run all CI checks locally
 
 build:  ## Build the sdist and wheel into dist/
 	$(UV) build

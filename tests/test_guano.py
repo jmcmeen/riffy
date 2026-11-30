@@ -1,7 +1,7 @@
 """Tests for riffy.metadata.guano (GUANO read/write, the v0.3.0 flagship)."""
 
 import warnings
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import pytest
 
@@ -150,7 +150,7 @@ class TestTypedAssignment:
         g.samplerate = 256000
         g.loc_position = (37.1878, -86.1057)
         g.species_manual_id = ["MYLU"]
-        ts = datetime(2020, 5, 1, 22, 0, 0, tzinfo=timezone.utc)
+        ts = datetime(2020, 5, 1, 22, 0, 0, tzinfo=UTC)
         g.timestamp = ts
 
         out = GuanoMetadata.from_bytes(g.to_chunk_bytes())
@@ -225,12 +225,12 @@ class TestAllWellKnownAttributes:
 class TestTimestampAndLocationEdges:
     def test_zulu_timestamp_normalized_to_utc(self):
         g = GuanoMetadata.from_bytes(b"GUANO|Version: 1.0\nTimestamp: 2020-01-02T03:04:05Z\n")
-        assert g.timestamp == datetime(2020, 1, 2, 3, 4, 5, tzinfo=timezone.utc)
+        assert g.timestamp == datetime(2020, 1, 2, 3, 4, 5, tzinfo=UTC)
 
     def test_timestamp_set_as_string(self):
         g = GuanoMetadata(version="1.0")
         g.timestamp = "2021-07-01T12:00:00+00:00"
-        assert g.timestamp == datetime(2021, 7, 1, 12, 0, 0, tzinfo=timezone.utc)
+        assert g.timestamp == datetime(2021, 7, 1, 12, 0, 0, tzinfo=UTC)
 
     def test_loc_position_non_numeric_parts_warns(self):
         g = GuanoMetadata.from_bytes(b"GUANO|Version: 1.0\nLoc Position: north south\n")

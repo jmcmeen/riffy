@@ -507,8 +507,8 @@ def _parse_timestamp(value: str) -> datetime | None:
     text = value.strip()
     if not text:
         return None
-    # Normalize a trailing 'Z' (Zulu/UTC) to +00:00 so datetime.fromisoformat
-    # accepts it on Python 3.10 (native 'Z' support only landed in 3.11).
+    # Normalize a trailing 'Z' (Zulu/UTC) to +00:00: datetime.fromisoformat
+    # accepts an uppercase 'Z' but rejects a lowercase 'z'.
     if text[-1] in ("Z", "z"):
         text = text[:-1] + "+00:00"
     # Zero-pad a single-digit offset hour: Wildlife Acoustics emits e.g.

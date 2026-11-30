@@ -11,7 +11,7 @@ Fixtures are grouped by provenance:
   real strings do not contain. They are labeled as such.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from riffy.metadata.audiomoth import AudioMothMetadata
 from riffy.wav import WAVParser
@@ -34,7 +34,7 @@ REAL_V1_6_0 = (
 class TestRealStrings:
     def test_v1_0_1_numeric_gain(self):
         m = AudioMothMetadata.from_comment(REAL_V1_0_1)
-        assert m.timestamp == datetime(2018, 4, 6, 19, 10, 0, tzinfo=timezone.utc)
+        assert m.timestamp == datetime(2018, 4, 6, 19, 10, 0, tzinfo=UTC)
         assert m.device_id == "0FE081F80FE081F0"
         assert m.gain == "medium"  # normalized from "gain setting 2"
         assert m.battery_voltage == 4.5
@@ -42,7 +42,7 @@ class TestRealStrings:
 
     def test_v1_6_0_word_gain_and_temperature(self):
         m = AudioMothMetadata.from_comment(REAL_V1_6_0, artist="AudioMoth 248D9B045EC9EE79")
-        assert m.timestamp == datetime(2021, 11, 12, 19, 30, 0, tzinfo=timezone.utc)
+        assert m.timestamp == datetime(2021, 11, 12, 19, 30, 0, tzinfo=UTC)
         assert m.device_id == "248D9B045EC9EE79"
         assert m.gain == "medium"
         assert m.battery_voltage == 4.1
@@ -254,7 +254,7 @@ class TestGuanoMapping:
         assert g.make == "Open Acoustic Devices"
         assert g.model == "AudioMoth"
         assert g.serial == "248D9B045EC9EE79"
-        assert g.timestamp == datetime(2021, 11, 12, 19, 30, 0, tzinfo=timezone.utc)
+        assert g.timestamp == datetime(2021, 11, 12, 19, 30, 0, tzinfo=UTC)
         assert g.temperature_int == 14.0
         assert g.get("AudioMoth", "Gain") == "medium"
         assert g.get("AudioMoth", "Battery Voltage") == "4.1"

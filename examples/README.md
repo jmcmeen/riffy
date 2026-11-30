@@ -10,7 +10,7 @@ Each script is self-contained and cleans up after itself.
 
 ## Running
 
-Install riffy (Python 3.10 or newer). `make install` puts the `riffy` command in
+Install riffy (Python 3.11 or newer). `make install` puts the `riffy` command in
 the project's `.venv`, so run the examples through `uv run` (or activate
 `.venv`); `pip install riffy` puts it on your PATH:
 
@@ -99,7 +99,7 @@ through `riffy inspect` rather than a like-for-like command.
 
 - `python/example.py` keeps an `example.wav` (git-ignored) beside it for reuse;
   every other example writes to a temporary directory and leaves nothing behind.
-- Not seeing riffy? Install it (above) and check `python --version` is 3.10+.
+- Not seeing riffy? Install it (above) and check `python --version` is 3.11+.
 
 ## More
 

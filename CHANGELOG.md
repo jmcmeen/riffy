@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `CITATION.cff`, so GitHub shows a "Cite this repository" button.
+- `.python-version` (3.13) for the development environment.
+- `make fmt` (apply lint fixes, then format) and `make fmt-check`; `make format`
+  and `make format-check` stay as aliases, so `make format` now applies lint
+  fixes too.
+- `CLAUDE.md` describing the layout, invariants and development workflow.
+
+### Changed
+
+- **Breaking:** Minimum supported Python is now 3.11 (dropped 3.10).
+- Ruff now also runs the flake8-bugbear (`B`) and flake8-comprehensions (`C4`)
+  rules and targets Python 3.11. The pre-commit Ruff hook moves to v0.17.4 to
+  match the pinned Ruff.
+
 ## [0.3.18] - 2026-11-30
 
 ### Fixed
