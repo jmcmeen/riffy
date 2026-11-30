@@ -10,8 +10,9 @@ Each script is self-contained and cleans up after itself.
 
 ## Running
 
-Install riffy (Python 3.10 or newer); this also puts the `riffy` command on your
-PATH, which the bash examples use:
+Install riffy (Python 3.10 or newer). `make install` puts the `riffy` command in
+the project's `.venv`, so run the examples through `uv run` (or activate
+`.venv`); `pip install riffy` puts it on your PATH:
 
 ```bash
 make install   # from the riffy root (uv sync --extra dev), or: pip install riffy
@@ -29,8 +30,8 @@ uv run bash examples/bash/run_all.sh            # all bash examples (add -v to s
 uv run bash examples/bash/set_guano.sh          # just one bash example
 ```
 
-The bash suite needs `riffy` on PATH. If it isn't installed as a command, set
-`RIFFY="python -m riffy"` (see `bash/_helpers.sh`).
+The bash suite needs the `riffy` command: `uv run` provides it from `.venv`.
+Without it, set `RIFFY="python -m riffy"` (see `bash/_helpers.sh`).
 
 ## Python suite (`python/`)
 
