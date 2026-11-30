@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.18] - 2026-11-30
+
 ### Fixed
 
 - The link to the `batch_correct_guano.py` example in the recorder-metadata docs
@@ -328,7 +330,8 @@ Python versions.
   chunk access, audio metadata extraction, a custom exception hierarchy, and
   full type hints. Zero external dependencies.
 
-[Unreleased]: https://github.com/jmcmeen/riffy/compare/v0.3.10...HEAD
+[Unreleased]: https://github.com/jmcmeen/riffy/compare/v0.3.18...HEAD
+[0.3.18]: https://github.com/jmcmeen/riffy/compare/v0.3.17...v0.3.18
 [0.3.10]: https://github.com/jmcmeen/riffy/compare/v0.3.9...v0.3.10
 [0.3.9]: https://github.com/jmcmeen/riffy/compare/v0.3.8...v0.3.9
 [0.3.4]: https://github.com/jmcmeen/riffy/compare/v0.3.3...v0.3.4
