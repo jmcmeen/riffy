@@ -14,23 +14,18 @@ constructive in all project interactions.
    git remote add upstream https://github.com/jmcmeen/riffy.git
    ```
 
-2. Create and activate a virtual environment (Python 3.10+):
+2. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then
+   create the environment. This makes `.venv` (fetching a suitable Python if
+   needed) and installs riffy in editable mode with its development tools:
 
    ```bash
-   python -m venv .venv
-   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   make install   # uv sync --extra dev
    ```
 
-3. Install the package with development dependencies:
+3. (Optional but recommended) install the pre-commit hooks:
 
    ```bash
-   pip install -e ".[dev]"
-   ```
-
-4. (Optional but recommended) install the pre-commit hooks:
-
-   ```bash
-   pip install pre-commit
+   uv tool install pre-commit
    pre-commit install
    ```
 
@@ -47,11 +42,7 @@ git switch -c feat/short-description --no-track upstream/main
 Make your change, then run the full local check suite before opening a PR:
 
 ```bash
-ruff check .          # lint
-ruff format .         # format (use --check in CI)
-mypy                  # type-check
-pytest                # run the test suite
-pytest --cov=riffy --cov-report=term-missing   # with coverage
+make check     # lint + format check + type-check + tests (the CI gate)
 ```
 
 All of these run automatically in CI on every pull request, so running them
@@ -62,16 +53,20 @@ locally first keeps the feedback loop fast.
 A `Makefile` wraps the common tasks. Run `make help` to list every target:
 
 ```bash
-make install   # pip install -e ".[dev]"
-make check     # lint + format-check + typecheck + test (the CI gate)
-make test      # run the test suite
-make coverage  # tests with a coverage report
-make format    # auto-format with Ruff
-make docs      # build the docs (use make docs-serve to preview)
+make install    # uv sync --extra dev
+make check      # lint + format-check + typecheck + test (the CI gate)
+make test       # run the test suite
+make coverage   # tests with a coverage report
+make lint       # ruff check
+make format     # auto-format with Ruff
+make typecheck  # mypy
+make docs       # build the docs strictly (make docs-serve to preview)
+make precommit  # run the pre-commit hooks on every file
 ```
 
-The targets call tools via `python -m ...`, so activate your virtualenv first
-(or pass `make PYTHON=.venv/bin/python <target>`).
+The targets run each tool through `uv run`, so there is no virtualenv to
+activate. To run a tool directly, prefix it with `uv run`, e.g.
+`uv run pytest -k guano`.
 
 ## Guidelines
 
@@ -81,7 +76,7 @@ The targets call tools via `python -m ...`, so activate your virtualenv first
 - **Types:** The library is fully typed and ships a `py.typed` marker. Keep new
   code typed and `mypy`-clean.
 - **Style:** Code is formatted and linted with Ruff (line length 100). Run
-  `ruff format .` and `ruff check --fix .` before committing.
+  `make format` and `uv run ruff check --fix .` before committing.
 - **Docs:** Update `README.md`, docstrings, and the docs in `docs/` when you
   change the public API. Docstrings drive the generated API reference.
 - **Changelog:** Add a note under an "Unreleased"/next-version heading in
@@ -91,9 +86,8 @@ The targets call tools via `python -m ...`, so activate your virtualenv first
 ## Building the Documentation
 
 ```bash
-pip install -e ".[docs]"
-mkdocs serve   # preview at http://127.0.0.1:8000
-mkdocs build --strict
+make docs-serve   # preview at http://127.0.0.1:8000
+make docs         # mkdocs build --strict
 ```
 
 ## Submitting a Pull Request
