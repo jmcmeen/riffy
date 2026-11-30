@@ -302,7 +302,7 @@ make check      # lint + format check + type-check + tests (the CI gate)
 make test       # run the test suite
 make coverage   # tests with a coverage report
 make lint       # ruff check
-make format     # ruff format
+make fmt        # ruff check --fix, then ruff format
 make typecheck  # mypy
 ```
 
