@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
 ### Added
 
 - `CITATION.cff`, so GitHub shows a "Cite this repository" button.
@@ -346,7 +348,8 @@ Python versions.
   chunk access, audio metadata extraction, a custom exception hierarchy, and
   full type hints. Zero external dependencies.
 
-[Unreleased]: https://github.com/jmcmeen/riffy/compare/v0.3.18...HEAD
+[Unreleased]: https://github.com/jmcmeen/riffy/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jmcmeen/riffy/compare/v0.3.18...v0.4.0
 [0.3.18]: https://github.com/jmcmeen/riffy/compare/v0.3.17...v0.3.18
 [0.3.10]: https://github.com/jmcmeen/riffy/compare/v0.3.9...v0.3.10
 [0.3.9]: https://github.com/jmcmeen/riffy/compare/v0.3.8...v0.3.9
