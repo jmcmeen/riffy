@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The link to the `batch_correct_guano.py` example in the recorder-metadata docs
+  pointed at `examples/` instead of `examples/python/`.
+- The development instructions in the README, CONTRIBUTING and the examples
+  guide use uv and the Makefile targets instead of a hand-made virtualenv and
+  `pip install -e`, matching how the Makefile and the lockfile already work.
+
 ## [0.3.10] - 2026-10-31
 
 ### Fixed

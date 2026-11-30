@@ -36,20 +36,18 @@ pip install riffy
 git clone https://github.com/jmcmeen/riffy.git
 cd riffy
 
-# Install in development mode
-pip install -e .
-
-# Or build and install
-pip install build
-python -m build
+# Build the sdist and wheel into dist/ with uv, then install the wheel
+uv build
 pip install dist/riffy-*.whl
 ```
 
 ### For Development
 
+Development uses [uv](https://docs.astral.sh/uv/), which creates the `.venv` and
+installs riffy in editable mode with its dev tools:
+
 ```bash
-# Install with development dependencies
-pip install -e ".[dev]"
+make install   # uv sync --extra dev
 ```
 
 ## Quick Start
@@ -295,31 +293,28 @@ Currently, Riffy supports:
 
 ## Development
 
+The `Makefile` wraps each task in `uv run`, so there is no virtualenv to
+activate (`make help` lists every target):
+
 ```bash
-# Install with development dependencies
-pip install -e ".[dev]"
-
-# Run tests
-pytest
-
-# Run tests with coverage
-pytest --cov=riffy --cov-report=html
-
-# Lint and format with Ruff
-ruff check .
-ruff format .
-
-# Type-check with mypy
-mypy
+make install    # uv sync --extra dev
+make check      # lint + format check + type-check + tests (the CI gate)
+make test       # run the test suite
+make coverage   # tests with a coverage report
+make lint       # ruff check
+make format     # ruff format
+make typecheck  # mypy
 ```
+
+To run a tool directly, prefix it with `uv run`, e.g. `uv run pytest -k guano`.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contributor guide.
 
 ### Building the Docs
 
 ```bash
-pip install -e ".[docs]"
-mkdocs serve   # preview locally at http://127.0.0.1:8000
+make docs-serve   # preview locally at http://127.0.0.1:8000
+make docs         # strict build into site/
 ```
 
 ## Contributing

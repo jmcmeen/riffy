@@ -258,7 +258,7 @@ $ python -m riffy diff original.wav corrected.wav
 $ python -m riffy diff --json original.wav corrected.wav
 ```
 
-The [`batch_correct_guano.py`](https://github.com/jmcmeen/riffy/blob/main/examples/batch_correct_guano.py)
+The [`batch_correct_guano.py`](https://github.com/jmcmeen/riffy/blob/main/examples/python/batch_correct_guano.py)
 example uses this to bulk-fix a GUANO field across a folder (e.g. a wrong
 `Loc Position` from a stale GPS fix) with a `--verify` mode that diffs each file
 against its original to confirm only the intended field changed.

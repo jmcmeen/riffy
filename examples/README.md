@@ -14,7 +14,7 @@ Install riffy (Python 3.10 or newer); this also puts the `riffy` command on your
 PATH, which the bash examples use:
 
 ```bash
-pip install -e .   # from the riffy root, or: pip install riffy
+make install   # from the riffy root (uv sync --extra dev), or: pip install riffy
 ```
 
 ```bash
@@ -22,11 +22,11 @@ make examples            # both suites, from the project root
 make examples-python     # just the Python suite
 make examples-bash       # just the bash suite
 
-python examples/python/run_all.py        # all Python examples (add -v to stream)
-python examples/python/guano_metadata.py # just one Python example
+uv run python examples/python/run_all.py        # all Python examples (add -v to stream)
+uv run python examples/python/guano_metadata.py # just one Python example
 
-bash examples/bash/run_all.sh            # all bash examples (add -v to stream)
-bash examples/bash/set_guano.sh          # just one bash example
+uv run bash examples/bash/run_all.sh            # all bash examples (add -v to stream)
+uv run bash examples/bash/set_guano.sh          # just one bash example
 ```
 
 The bash suite needs `riffy` on PATH. If it isn't installed as a command, set
