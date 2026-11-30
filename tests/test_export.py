@@ -241,7 +241,7 @@ class TestListChunks:
         # Verify matches internal state (each ID maps to a list of occurrences)
         for chunk_id, occurrences in chunks.items():
             assert chunk_id in parser.chunks
-            for chunk_info, chunk in zip(occurrences, parser.chunks[chunk_id]):
+            for chunk_info, chunk in zip(occurrences, parser.chunks[chunk_id], strict=True):
                 assert chunk_info["size"] == chunk.size
                 assert chunk_info["offset"] == chunk.offset
 

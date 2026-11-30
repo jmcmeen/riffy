@@ -58,7 +58,7 @@ make check      # lint + format-check + typecheck + test (the CI gate)
 make test       # run the test suite
 make coverage   # tests with a coverage report
 make lint       # ruff check
-make format     # auto-format with Ruff
+make fmt        # apply Ruff lint fixes, then format
 make typecheck  # mypy
 make docs       # build the docs strictly (make docs-serve to preview)
 make precommit  # run the pre-commit hooks on every file
@@ -76,7 +76,7 @@ activate. To run a tool directly, prefix it with `uv run`, e.g.
 - **Types:** The library is fully typed and ships a `py.typed` marker. Keep new
   code typed and `mypy`-clean.
 - **Style:** Code is formatted and linted with Ruff (line length 100). Run
-  `make format` and `uv run ruff check --fix .` before committing.
+  `make fmt` before committing.
 - **Docs:** Update `README.md`, docstrings, and the docs in `docs/` when you
   change the public API. Docstrings drive the generated API reference.
 - **Changelog:** Add a note under an "Unreleased"/next-version heading in

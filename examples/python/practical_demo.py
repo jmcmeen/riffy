@@ -90,7 +90,6 @@ def demo_replace_with_binary():
 
         # Verify
         verify = WAVParser(output_path)
-        verify
         print(f"Verification: Audio data matches = {verify.audio_data == new_audio_data}")
         print("✓ Success!")
 
@@ -128,7 +127,6 @@ def demo_add_metadata():
 
         # Verify
         verify = WAVParser(output_path)
-        verify
         print(f"Verified chunks: {list(verify.chunks.keys())}")
         print(f"INFO chunk content: {verify.get_chunk('INFO').data}")
         print("✓ Success!")
@@ -153,11 +151,9 @@ def demo_copy_between_files():
 
         # Parse both
         source = WAVParser(source_path)
-        source
         source.add_chunk("INFO", b"Source metadata\x00")
 
         destination = WAVParser(dest_path)
-        destination
 
         print(f"Source audio size: {len(source.audio_data)} bytes")
         print(f"Destination audio size: {len(destination.audio_data)} bytes")
@@ -175,7 +171,6 @@ def demo_copy_between_files():
 
         # Verify
         verify = WAVParser(output_path)
-        verify
         print(f"Verified audio matches source: {verify.audio_data == source.audio_data}")
         print(f"Verified INFO chunk: {verify.get_chunk('INFO').data}")
         print("✓ Success!")
@@ -219,7 +214,6 @@ def demo_overwrite_original():
 
         # Verify
         verify = WAVParser(wav_path)
-        verify
         print(f"Verified INFO chunk exists: {'INFO' in verify.chunks}")
         print("✓ Success!")
 
